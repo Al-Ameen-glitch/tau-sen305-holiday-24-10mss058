@@ -1,0 +1,461 @@
+{
+    "info": {
+        "name": "TAU Blog API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "variable": [
+        {
+            "key": "base",
+            "value": "http://127.0.0.1:8000/api/v1"
+        },
+        {
+            "key": "token",
+            "value": ""
+        },
+        {
+            "key": "post_id",
+            "value": ""
+        },
+        {
+            "key": "comment_id",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "01 Login",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/auth/login",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"email\": \"demo@example.com\",\n    \"password\": \"password\"\n}"
+                },
+                "auth": {
+                    "type": "noauth"
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const j = pm.response.json(); if (j.access_token) pm.collectionVariables.set('token', j.access_token);"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "02 Me",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/auth/me"
+            }
+        },
+        {
+            "name": "03 Refresh",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/auth/refresh"
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const j = pm.response.json(); if (j.access_token) pm.collectionVariables.set('token', j.access_token);"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "04 Categories",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/categories",
+                "auth": {
+                    "type": "noauth"
+                }
+            }
+        },
+        {
+            "name": "05 Posts with filter and search",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/posts?category=technology&search=git",
+                "auth": {
+                    "type": "noauth"
+                }
+            }
+        },
+        {
+            "name": "06 Create post (201)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/posts",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Testing my API\",\n    \"category_id\": 1,\n    \"body\": \"Created from Postman.\",\n    \"status\": \"published\"\n}"
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const j = pm.response.json(); if (j.data) pm.collectionVariables.set('post_id', j.data.id);"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "07 Show post",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/posts/{{post_id}}",
+                "auth": {
+                    "type": "noauth"
+                }
+            }
+        },
+        {
+            "name": "08 Update post",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/posts/{{post_id}}",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"My updated API post\"\n}"
+                }
+            }
+        },
+        {
+            "name": "09 Invalid post (422)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/posts",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"\"\n}"
+                }
+            }
+        },
+        {
+            "name": "10 Add comment (201)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/posts/{{post_id}}/comments",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"body\": \"Nice post.\"\n}"
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const j = pm.response.json(); if (j.data) pm.collectionVariables.set('comment_id', j.data.id);"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "11 Delete comment",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/comments/{{comment_id}}"
+            }
+        },
+        {
+            "name": "12 Register second user (201)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/auth/register",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Second User\",\n    \"email\": \"user{{$timestamp}}@example.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\"\n}"
+                },
+                "auth": {
+                    "type": "noauth"
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const j = pm.response.json(); if (j.access_token) pm.collectionVariables.set('token', j.access_token);"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "13 Edit another users post (403)",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/posts/{{post_id}}",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"title\": \"Not allowed\"\n}"
+                }
+            }
+        },
+        {
+            "name": "14 Login as owner again",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/auth/login",
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"email\": \"demo@example.com\",\n    \"password\": \"password\"\n}"
+                },
+                "auth": {
+                    "type": "noauth"
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const j = pm.response.json(); if (j.access_token) pm.collectionVariables.set('token', j.access_token);"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "15 Delete post",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/posts/{{post_id}}"
+            }
+        },
+        {
+            "name": "16 Deleted post (404)",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/posts/{{post_id}}",
+                "auth": {
+                    "type": "noauth"
+                }
+            }
+        },
+        {
+            "name": "17 Logout",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/auth/logout"
+            }
+        },
+        {
+            "name": "18 Me after logout (401)",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": "{{base}}/auth/me"
+            }
+        }
+    ]
+}
