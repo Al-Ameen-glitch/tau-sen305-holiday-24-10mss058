@@ -8,6 +8,13 @@
     <h1>{{ $post->title }}</h1>
     <p class="text-muted">{{ $post->user->name }} · {{ $post->published_at?->format('d M Y') }}</p>
     <p style="white-space: pre-line">{{ $post->body }}</p>
+    @can("update", $post)
+        <a class="btn btn-sm btn-dark" href="{{ route("posts.edit", $post) }}">Edit</a>
+        <form method="POST" action="{{ route("posts.destroy", $post) }}" class="d-inline" onsubmit="return confirm('Delete this post?')">
+            @csrf @method("DELETE")
+            <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+    @endcan
 </article>
 
 <h4>Comments ({{ $post->comments->count() }})</h4>

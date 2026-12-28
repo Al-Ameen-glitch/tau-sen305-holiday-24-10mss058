@@ -12,6 +12,8 @@
             <a class="navbar-brand" href="{{ route('home') }}">TAU Blog</a>
             <div class="d-flex gap-2 align-items-center">
                 @auth
+                    <a class="btn btn-light btn-sm" href="{{ route("posts.create") }}">New post</a>
+                    <a class="btn btn-outline-light btn-sm" href="{{ route("my.posts") }}">My posts</a>
                     <span class="text-white">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

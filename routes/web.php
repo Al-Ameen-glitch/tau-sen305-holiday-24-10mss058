@@ -1,11 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MyPostController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PostController::class, 'index'])->name('home');
-Route::get('/posts/{post:slug}', [PostController::class, 'show'])->name('posts.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
@@ -14,4 +14,14 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
 });
 
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/my-posts', [MyPostController::class, 'index'])->name('my.posts');
+    Route::get('/posts/create', [MyPostController::class, 'create'])->name('posts.create');
+    Route::post('/posts', [MyPostController::class, 'store'])->name('posts.store');
+    Route::get('/posts/{post}/edit', [MyPostController::class, 'edit'])->name('posts.edit');
+    Route::put('/posts/{post}', [MyPostController::class, 'update'])->name('posts.update');
+    Route::delete('/posts/{post}', [MyPostController::class, 'destroy'])->name('posts.destroy');
+});
+
+Route::get('/posts/{post:slug}', [PostController::class, 'show'])->name('posts.show');
