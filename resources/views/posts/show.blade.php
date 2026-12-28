@@ -18,11 +18,26 @@
 </article>
 
 <h4>Comments ({{ $post->comments->count() }})</h4>
+@auth
+    @if ($post->status === "published")
+        <form method="POST" action="{{ route("comments.store", $post) }}" class="mb-3">
+            @csrf
+            <textarea name="body" class="form-control mb-2" placeholder="Write a comment" required></textarea>
+            <button class="btn btn-dark btn-sm">Add comment</button>
+        </form>
+    @endif
+@endauth
 @forelse ($post->comments as $comment)
     <div class="card mb-2">
         <div class="card-body">
             <strong>{{ $comment->user->name }}</strong>
             <div>{{ $comment->body }}</div>
+            @can("delete", $comment)
+                <form method="POST" action="{{ route("comments.destroy", $comment) }}">
+                    @csrf @method("DELETE")
+                    <button class="btn btn-link btn-sm text-danger p-0">Delete</button>
+                </form>
+            @endcan
         </div>
     </div>
 @empty
