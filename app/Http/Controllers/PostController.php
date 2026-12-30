@@ -10,7 +10,7 @@ class PostController extends Controller
 {
     public function index(Request $request)
     {
-        $posts = Post::with(['user', 'category'])
+        $posts = Post::with(['user', 'category'])->withCount('comments')
             ->where('status', 'published')
             ->when($request->category, function ($query, $slug) {
                 $query->whereHas('category', fn ($q) => $q->where('slug', $slug));

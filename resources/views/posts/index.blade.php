@@ -25,7 +25,7 @@
                 <div class="card-body">
                     <span class="badge bg-secondary">{{ $post->category->name }}</span>
                     <h5 class="mt-2"><a href="{{ route('posts.show', $post) }}">{{ $post->title }}</a></h5>
-                    <p class="text-muted small">{{ $post->user->name }} · {{ $post->published_at?->format('d M Y') }}</p>
+                    <p class="text-muted small">{{ $post->user->name }} · {{ $post->published_at?->format('d M Y') }} · {{ $post->comments_count }} comments</p>
                     <p>{{ Str::limit($post->body, 120) }}</p>
                 </div>
             </div>

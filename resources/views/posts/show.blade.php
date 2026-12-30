@@ -23,6 +23,9 @@
         <form method="POST" action="{{ route("comments.store", $post) }}" class="mb-3">
             @csrf
             <textarea name="body" class="form-control mb-2" placeholder="Write a comment" required></textarea>
+    @error("body")
+        <div class="text-danger small mb-2">{{ $message }}</div>
+    @enderror
             <button class="btn btn-dark btn-sm">Add comment</button>
         </form>
     @endif
